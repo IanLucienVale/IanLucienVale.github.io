@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Hongyi (Ian) Zhu</title>
+<meta name="description" content="Working papers and publications of Hongyi (Ian) Zhu.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">Hongyi (Ian) Zhu</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="research.html">Research</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="Zhu_Hongyi_CV.pdf">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1 class="page-title">Research</h1>
+<p class="page-lead">Optimization under uncertainty for transportation, urban mobility and humanitarian logistics.</p>
+
+<div class="interests" style="margin-bottom:46px">
+  <div>
+    <span class="k">Methods</span>
+    Stochastic and robust optimization · Mixed-integer programming and decomposition ·
+    Discrete choice in optimization · Uncertainty quantification · Reinforcement learning
+  </div>
+  <div>
+    <span class="k">Applications</span>
+    Urban mobility and transportation infrastructure · Humanitarian logistics · Supply chains
+  </div>
+</div>
+
+<section id="working-papers">
+  <h2>Working Papers</h2>
+
+  <div class="featured">
+    <div>
+      <div class="paper" style="margin-bottom:0">
+        <div class="title">Behavior-Aware Siting of Battery-Swapping Stations: Embedding Logit Choice in Stochastic Optimization</div>
+        <div class="authors"><b>H. Zhu</b></div>
+        <div class="venue">Working paper, December 2026. Master's thesis research at Tsinghua University, since June 2026.</div>
+        <div class="links">
+          <a href="https://github.com/IanLucienVale/ebike-bss-siting/blob/main/report/BSS_report.pdf">PDF</a>
+          <a href="https://github.com/IanLucienVale/ebike-bss-siting">Code</a>
+        </div>
+      </div>
+      <p class="abstract">Where should battery-swapping cabinets for food-delivery e-bikes go, and how many batteries
+      should each hold? Riders choose among cabinets near their route, so the demand each cabinet receives depends on
+      the whole layout, and batteries recharge with a lag, so the timing of that demand matters too.</p>
+      <ul class="points">
+        <li><b>Model.</b> Two-stage stochastic MILP with an exactly linearized multinomial logit choice model and a
+        time-expanded battery-inventory recourse with charging lag and rebalancing.</li>
+        <li><b>Algorithm.</b> Branch-and-Benders-cut with two families of valid inequalities for the logit
+        linearization, which close the root relaxation gap from 29&ndash;37% to 0.4&ndash;1.1%; 6.2&times; faster
+        than the extensive form on average, and the only method tested that solved every 300-scenario instance
+        within an hour.</li>
+        <li><b>Case study.</b> NYC instances built from public restaurant and LEHD LODES data, calibrated to NYC DOT's
+        2024 battery-swap pilot: optimized layouts serve 47% more swaps out of sample than siting by restaurant
+        density.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="bss_layout.png" alt="Map of Manhattan and western Brooklyn showing optimized battery-swap sites compared with sites chosen by restaurant density.">
+      <figcaption>One NYC instance: optimized sites (circles, size = batteries) versus restaurant-density siting
+      (squares).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="ongoing">
+  <h2>Ongoing Projects</h2>
+  <div class="featured wide">
+    <div class="paper" style="margin-bottom:0">
+      <div class="title"><span class="badge">In progress</span>Learning to Price Grid-Constrained EV Charging</div>
+      <div class="authors"><b>H. Zhu</b></div>
+      <div class="venue">Independent research, December 2026&ndash;present. Extended from a course project in
+      Reinforcement Learning (Columbia ORCS 4529). Preliminary results, not peer reviewed.</div>
+      <div class="links">
+        <a href="https://github.com/IanLucienVale/v2g-price-coordination">Code</a>
+        <a href="https://github.com/IanLucienVale/v2g-price-coordination/blob/main/LOG.md">Research log</a>
+      </div>
+    </div>
+    <p class="abstract">How should a workplace charging site with a hard grid-connection limit coordinate electric
+    vehicles when solar supply is uncertain, arrivals are unknown, and drivers optimize for themselves? The operator
+    posts an internal steering price on top of the energy tariff. Policies are compared with a clairvoyant LP bound on
+    150 held-out days in an EV2Gym simulation of a 10-port V2G site.</p>
+    <ul class="points">
+      <li><b>Forecasts.</b> MPC that treats the solar forecast as truth loses 275&ndash;792 EUR/day to the bound as
+      forecast error grows; robust MPC with tuned headroom loses 47&ndash;71.</li>
+      <li><b>Centralized control.</b> One tuned delay premium brings MPC within 7.7 EUR/day of the bound and leaves
+      no room for a learned premium to help.</li>
+      <li><b>Decentralized pricing.</b> When each EV optimizes its own charging against linear costs, vehicles herd
+      into the same slots; a small convex battery-wear cost makes forecast dual prices usable, and capping the posted
+      price cuts their gap from 124 to 42 EUR/day.</li>
+      <li><b>Learning from aggregate signals.</b> A PPO coordinator (implemented from scratch) that sees only
+      aggregate, privacy-preserving signals beats the best constant pricing rule in all 3 seeds, by 28 EUR/day on
+      average [95% CI 9, 53]. Training is still unstable; stabilizing it is open work.</li>
+    </ul>
+    <figure>
+      <img src="v2g_fig1.png" alt="Two panels: gap to the clairvoyant bound and energy shortfall at departure, against PV forecast error, for charge-immediately, MPC with forecast as truth, and robust MPC.">
+      <figcaption>Gap to the clairvoyant bound (A) and energy not delivered by departure (B) as PV forecast error
+      grows; 150 held-out days, 95% bootstrap CIs.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Journal Publications</h2>
+  <div class="paper">
+    <div class="title">Balancing the trade-off between efficiency and equity in a stochastic emergency supplies allocation problem</div>
+    <div class="authors">S. Huang, <b>H. Zhu</b>, H. Wang, K. Liu, X. Liu, Z.-H. Zhang</div>
+    <div class="venue">Applied Mathematical Modelling, 148, 116242, 2025.</div>
+    <div class="links"><a href="https://doi.org/10.1016/j.apm.2025.116242">DOI</a></div>
+  </div>
+</section>
+
+</div>
+
+<footer>&copy; 2026 Hongyi (Ian) Zhu · Last updated December 2026</footer>
+</body>
+</html>
